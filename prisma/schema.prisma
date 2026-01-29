@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model ProcessingJob {
+  id                String   @id @default(uuid())
+  sessionId         String
+  
+  templateName      String
+  templateSize      Int
+  sourceFileNames   String
+  sourceFilesSizes  String
+  
+  placeholders      String
+  extractedData     String
+  
+  openrouterModel   String
+  tokensUsed        Int      @default(0)
+  cost              Float    @default(0.0)
+  
+  status            String
+  errorMessage      String?
+  
+  outputFileName    String?
+  outputSize        Int?
+  
+  createdAt         DateTime @default(now())
+  completedAt       DateTime?
+  
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model ExportLog {
+  id          String   @id @default(uuid())
+  sessionId   String
+  exportType  String
+  recordCount Int
+  createdAt   DateTime @default(now())
+  
+  @@index([sessionId])
+}
